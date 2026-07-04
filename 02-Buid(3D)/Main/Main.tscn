@@ -1,0 +1,74 @@
+[gd_scene load_steps=11 format=3 uid="uid://blkcqshg0ao3m"]
+
+[ext_resource type="PackedScene" uid="uid://bcosa05pgmjuu" path="res://02-Buid(3D)/Camera/Conveyor Builder.tscn" id="1_f5177"]
+[ext_resource type="PackedScene" uid="uid://db6jb246lmhfs" path="res://02-Buid(3D)/Camera/camera_pivot.tscn" id="1_p21v7"]
+[ext_resource type="PackedScene" uid="uid://b67xxer2kiix7" path="res://02-Buid(3D)/BoxManager/Box Manager.tscn" id="2_w2mm0"]
+[ext_resource type="PackedScene" uid="uid://b8r5mrv88keel" path="res://02-Buid(3D)/Building/BoxSpawner/BoxSpawner.tscn" id="5_cn3hv"]
+[ext_resource type="PackedScene" uid="uid://blvlrka1hx1h" path="res://02-Buid(3D)/Building/BoxRemover/BoxRemover.tscn" id="6_3h263"]
+[ext_resource type="PackedScene" uid="uid://kxy68nc0a8vi" path="res://02-Buid(3D)/Building/BoxPropertyChanger/Box Property Changer.tscn" id="7_f5177"]
+
+[sub_resource type="Environment" id="Environment_hiewp"]
+background_mode = 1
+background_color = Color(0.36746475, 0.7363544, 0.99999994, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ykjxs"]
+albedo_color = Color(0.39308554, 0.3930855, 0.39308548, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_p21v7"]
+material = SubResource("StandardMaterial3D_ykjxs")
+size = Vector2(20, 20)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_p21v7"]
+data = PackedVector3Array(10, 0, 10, -10, 0, 10, 10, 0, -10, -10, 0, 10, -10, 0, -10, 10, 0, -10)
+
+[node name="Main" type="Node3D"]
+
+[node name="WorldEnvironment" type="Node3D" parent="."]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="WorldEnvironment"]
+environment = SubResource("Environment_hiewp")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment"]
+transform = Transform3D(1, 0, 0, 0, -0.25881907, 0.9659258, 0, -0.9659259, -0.25881907, 0, 0, 0)
+
+[node name="Ground" type="StaticBody3D" parent="WorldEnvironment"]
+
+[node name="ground" type="MeshInstance3D" parent="WorldEnvironment/Ground"]
+mesh = SubResource("PlaneMesh_p21v7")
+skeleton = NodePath("../../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WorldEnvironment/Ground"]
+shape = SubResource("ConcavePolygonShape3D_p21v7")
+
+[node name="ConveyorBuilder" parent="WorldEnvironment" node_paths=PackedStringArray("box_manager") instance=ExtResource("1_f5177")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
+box_manager = NodePath("../../BoxManager")
+
+[node name="CameraPivot" parent="." instance=ExtResource("1_p21v7")]
+
+[node name="BoxManager" parent="." instance=ExtResource("2_w2mm0")]
+
+[node name="Conveyors" type="Node3D" parent="."]
+
+[node name="BoxSpawner" parent="Conveyors" node_paths=PackedStringArray("box_manager") instance=ExtResource("5_cn3hv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 0, 1.5)
+box_manager = NodePath("../../BoxManager")
+
+[node name="BoxRemover" parent="Conveyors" node_paths=PackedStringArray("box_manager") instance=ExtResource("6_3h263")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 1.5)
+box_manager = NodePath("../../BoxManager")
+
+[node name="BoxPropertyChanger2" parent="Conveyors" node_paths=PackedStringArray("box_manager") instance=ExtResource("7_f5177")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.5, 0, 1.5)
+box_manager = NodePath("../../BoxManager")
+speed = 10.0
+color = Color(0, 0, 0.9647059, 1)
+
+[node name="BoxPropertyChanger3" parent="Conveyors" node_paths=PackedStringArray("box_manager") instance=ExtResource("7_f5177")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.5, 0, -4.5)
+box_manager = NodePath("../../BoxManager")
+speed = 10.0
+color = Color(0, 1, 0, 1)
+
+[connection signal="got_grid_pos" from="CameraPivot" to="WorldEnvironment/ConveyorBuilder" method="_on_camera_pivot_got_grid_pos"]
+[connection signal="got_pivot_rotation" from="CameraPivot" to="WorldEnvironment/ConveyorBuilder" method="_on_camera_pivot_got_pivot_rotation"]

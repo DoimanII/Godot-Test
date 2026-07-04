@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3 uid="uid://d2j3f6dqyplft"]
+
+[ext_resource type="PackedScene" uid="uid://dwpm1dl4cntt4" path="res://Scenes/conveyor belt/conveyor_belt.tscn" id="1_lixft"]
+[ext_resource type="Script" uid="uid://bq0gpcvswbch3" path="res://Object_manager.gd" id="2_5yls4"]
+[ext_resource type="PackedScene" uid="uid://7ii02qaaaryi" path="res://Scenes/Spawner/Spawner.tscn" id="2_qw60k"]
+
+[node name="Main" type="Node2D"]
+
+[node name="ConveyorBelt" parent="." instance=ExtResource("1_lixft")]
+position = Vector2(220, 139)
+
+[node name="Spawner" parent="." node_paths=PackedStringArray("obj_manager_path") instance=ExtResource("2_qw60k")]
+position = Vector2(88, 139)
+obj_manager_path = NodePath("../Boxes")
+
+[node name="Boxes" type="Node2D" parent="."]
+script = ExtResource("2_5yls4")

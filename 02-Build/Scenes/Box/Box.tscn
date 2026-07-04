@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://dmlav4sc2tlwe"]
+
+[ext_resource type="Texture2D" uid="uid://d257ffddlidy4" path="res://icon.svg" id="1_dsire"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_txi83"]
+
+[node name="Box" type="CharacterBody2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_txi83")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.15625, 0.15625)
+texture = ExtResource("1_dsire")

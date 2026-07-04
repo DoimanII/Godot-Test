@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://du8gaowjsfyn7"]
+
+[ext_resource type="Script" uid="uid://bwh724jw7rpwq" path="res://02-Build/Scenes/Building/box_remover.gd" id="1_0l0t7"]
+[ext_resource type="Texture2D" uid="uid://d257ffddlidy4" path="res://icon.svg" id="1_fco0b"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0l0t7"]
+size = Vector2(50, 50)
+
+[node name="BoxRemover" type="Area2D"]
+script = ExtResource("1_0l0t7")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0.98039216, 0, 0, 0.30980393)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("1_fco0b")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_0l0t7")
+debug_color = Color(0.7882353, 0, 0, 0.015686275)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

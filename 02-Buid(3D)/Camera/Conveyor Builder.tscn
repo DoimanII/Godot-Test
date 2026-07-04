@@ -1,0 +1,53 @@
+[gd_scene load_steps=9 format=3 uid="uid://bcosa05pgmjuu"]
+
+[ext_resource type="Script" uid="uid://bu1tchr1g5s5w" path="res://02-Buid(3D)/Camera/conveyor_builder.gd" id="1_uqk7g"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uqk7g"]
+transparency = 1
+albedo_color = Color(0.96862745, 0.06666667, 0, 0.21960784)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ivm5v"]
+material = SubResource("StandardMaterial3D_uqk7g")
+size = Vector3(1, 0.2, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ivm5v"]
+transparency = 1
+albedo_color = Color(0, 0.6313726, 0, 0.21960784)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lth2a"]
+material = SubResource("StandardMaterial3D_ivm5v")
+size = Vector3(1, 0.2, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ivm5v"]
+size = Vector3(1.9, 1, 1.9)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ru36v"]
+transparency = 1
+albedo_color = Color(0.16205311, 0.6067582, 1, 0.09019608)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_uqk7g"]
+material = SubResource("StandardMaterial3D_ru36v")
+top_radius = 0.0
+
+[node name="ConveyorBuilder" type="Node3D"]
+script = ExtResource("1_uqk7g")
+
+[node name="RedPlate" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+visible = false
+mesh = SubResource("BoxMesh_ivm5v")
+
+[node name="GreenPlate" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+visible = false
+mesh = SubResource("BoxMesh_lth2a")
+
+[node name="Area3D" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_ivm5v")
+
+[node name="Direction_arrow" type="MeshInstance3D" parent="."]
+transform = Transform3D(9.553427e-16, 2.1855694e-08, -0.5, 0.5, -2.1855694e-08, 0, -2.1855694e-08, -0.5, -2.1855694e-08, 0, 2.0804596, 0)
+mesh = SubResource("CylinderMesh_uqk7g")

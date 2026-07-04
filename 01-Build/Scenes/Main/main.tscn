@@ -1,0 +1,71 @@
+[gd_scene load_steps=7 format=3 uid="uid://d2j3f6dqyplft"]
+
+[ext_resource type="PackedScene" uid="uid://dwpm1dl4cntt4" path="res://01-Build/Scenes/conveyor belt/conveyor_belt.tscn" id="1_lixft"]
+[ext_resource type="Script" uid="uid://bq0gpcvswbch3" path="res://Object_manager.gd" id="2_5yls4"]
+[ext_resource type="PackedScene" uid="uid://7ii02qaaaryi" path="res://01-Build/Scenes/Spawner/Spawner.tscn" id="2_qw60k"]
+[ext_resource type="PackedScene" uid="uid://dsc3xlornme6w" path="res://01-Build/Scenes/Remover/Remover.tscn" id="4_5yls4"]
+[ext_resource type="Script" uid="uid://bjc8in68ka5kp" path="res://01-Build/Scenes/Main/label.gd" id="5_p6jpk"]
+[ext_resource type="PackedScene" uid="uid://cbodl8bk22mf2" path="res://01-Build/Scenes/ConveyorBuilder/Conveyor_Builder.tscn" id="6_2a143"]
+
+[node name="Main" type="Node2D"]
+
+[node name="ConveyorBelt" parent="." node_paths=PackedStringArray("obj_manager_path", "move_to_point") instance=ExtResource("1_lixft")]
+position = Vector2(220, 139)
+obj_manager_path = NodePath("../Boxes")
+move_to_point = NodePath("Marker2D")
+
+[node name="Marker2D" type="Marker2D" parent="ConveyorBelt"]
+position = Vector2(0, 142)
+
+[node name="ConveyorBelt2" parent="." node_paths=PackedStringArray("obj_manager_path", "move_to_point") instance=ExtResource("1_lixft")]
+position = Vector2(220, 281)
+obj_manager_path = NodePath("../Boxes")
+speed = 100.0
+move_to_point = NodePath("Marker2D")
+
+[node name="Marker2D" type="Marker2D" parent="ConveyorBelt2"]
+position = Vector2(150, 0)
+
+[node name="ConveyorBelt3" parent="." node_paths=PackedStringArray("obj_manager_path", "move_to_point") instance=ExtResource("1_lixft")]
+position = Vector2(370, 281)
+obj_manager_path = NodePath("../Boxes")
+move_to_point = NodePath("Marker2D")
+
+[node name="Marker2D" type="Marker2D" parent="ConveyorBelt3"]
+position = Vector2(0, -142)
+
+[node name="ConveyorBelt4" parent="." node_paths=PackedStringArray("obj_manager_path", "move_to_point") instance=ExtResource("1_lixft")]
+position = Vector2(370, 139)
+obj_manager_path = NodePath("../Boxes")
+speed = 75.0
+move_to_point = NodePath("Marker2D")
+
+[node name="Marker2D" type="Marker2D" parent="ConveyorBelt4"]
+position = Vector2(146, 0)
+
+[node name="Spawner" parent="." node_paths=PackedStringArray("obj_manager_path", "move_to_point") instance=ExtResource("2_qw60k")]
+position = Vector2(88, 139)
+obj_manager_path = NodePath("../Boxes")
+move_to_point = NodePath("Move_from_spawner")
+
+[node name="Move_from_spawner" type="Marker2D" parent="Spawner"]
+position = Vector2(132, 0)
+
+[node name="Boxes" type="Node2D" parent="."]
+script = ExtResource("2_5yls4")
+
+[node name="Remover" parent="." node_paths=PackedStringArray("obj_manager_path") instance=ExtResource("4_5yls4")]
+position = Vector2(516, 139)
+obj_manager_path = NodePath("../Boxes")
+
+[node name="Label" type="Label" parent="."]
+offset_left = 263.0
+offset_top = 58.0
+offset_right = 303.0
+offset_bottom = 81.0
+text = "Coins
+"
+script = ExtResource("5_p6jpk")
+
+[node name="ConveyorBuilder" parent="." node_paths=PackedStringArray("object_manager") instance=ExtResource("6_2a143")]
+object_manager = NodePath("../Boxes")

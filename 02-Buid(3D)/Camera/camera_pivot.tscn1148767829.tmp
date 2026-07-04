@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3 uid="uid://db6jb246lmhfs"]
+
+[ext_resource type="Script" uid="uid://b6xwk6i0dsrit" path="res://02-Buid(3D)/ConveyorBuilder/camera_pivot.gd" id="1_qvmqm"]
+
+[node name="Camera" type="Node3D"]
+script = ExtResource("1_qvmqm")
+mouse_sensitivity = null
+
+[node name="Pivot" type="Node3D" parent="."]
+
+[node name="Camera3D" type="Camera3D" parent="Pivot"]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.7071068, 0, -0.7071068, 0.70710677, 0, 10, 13)

@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://cbodl8bk22mf2"]
+
+[ext_resource type="Script" uid="uid://imhyxbpqdg1i" path="res://01-Build/Scenes/ConveyorBuilder/conveyor_builder.gd" id="1_x587o"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tlwka"]
+size = Vector2(50, 50)
+
+[node name="ConveyorBuilder" type="Node2D"]
+script = ExtResource("1_x587o")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("RectangleShape2D_tlwka")

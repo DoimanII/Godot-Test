@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://c83luftu43brk"]
+
+[ext_resource type="Script" uid="uid://320rip6xretd" path="res://02-Build/Scenes/ConveyorBuilder/conveyor_builder.gd" id="1_bbgg6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bbgg6"]
+size = Vector2(50, 50)
+
+[node name="ConveyorBuilder" type="Area2D"]
+script = ExtResource("1_bbgg6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_bbgg6")
+debug_color = Color(0.66466594, 0.327441, 0.9806662, 0.41960785)
+
+[node name="RayCast2D" type="RayCast2D" parent="."]
+rotation = -1.5707964

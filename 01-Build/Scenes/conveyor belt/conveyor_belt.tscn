@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://dwpm1dl4cntt4"]
+
+[ext_resource type="Script" uid="uid://de7wg5eur3kd3" path="res://01-Build/Scenes/conveyor belt/conveyor_belt.gd" id="1_ol5rs"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dyy3c"]
+size = Vector2(32, 32)
+
+[node name="ConveyorBelt" type="Area2D"]
+script = ExtResource("1_ol5rs")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_dyy3c")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

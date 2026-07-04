@@ -1,0 +1,58 @@
+[gd_scene load_steps=7 format=3 uid="uid://bvoymg1rrve2y"]
+
+[ext_resource type="PackedScene" uid="uid://dnrliudi3a5qr" path="res://02-Build/Scenes/BoxManager/box_manager.tscn" id="1_0fcms"]
+[ext_resource type="PackedScene" uid="uid://8vdiqbbkxj3u" path="res://02-Build/Scenes/Building/BoxSpawner.tscn" id="1_exqt6"]
+[ext_resource type="Script" uid="uid://cjhf3p0lxuloq" path="res://02-Build/Scenes/BoxManager/box_manager.gd" id="2_4aban"]
+[ext_resource type="PackedScene" uid="uid://c83luftu43brk" path="res://02-Build/Scenes/ConveyorBuilder/ConveyorBuilder.tscn" id="5_0lc3u"]
+[ext_resource type="PackedScene" uid="uid://du8gaowjsfyn7" path="res://02-Build/Scenes/Building/BoxRemover.tscn" id="5_exqt6"]
+
+[sub_resource type="GDScript" id="GDScript_0lc3u"]
+script/source = "extends Label
+
+@export var box_manager: BoxManager
+
+func _process(delta: float) -> void:
+	text = 'FPS: %s\\nBoxes: %s' % [Engine.get_frames_per_second(),str(box_manager.box_dictionary.size())]
+"
+
+[node name="Main" type="Node2D"]
+
+[node name="BoxSpawner" parent="." node_paths=PackedStringArray("box_manager") instance=ExtResource("1_exqt6")]
+position = Vector2(160, 160)
+box_manager = NodePath("../BoxManager")
+is_work = null
+time_for_spawn = null
+direction_to = null
+speed = null
+
+[node name="BoxSpawner2" parent="." node_paths=PackedStringArray("box_manager") instance=ExtResource("1_exqt6")]
+position = Vector2(160, 352)
+box_manager = NodePath("../BoxManager")
+is_work = null
+time_for_spawn = 5.0
+direction_to = null
+speed = 100.0
+
+[node name="Conveyors" type="Node2D" parent="."]
+
+[node name="BoxManager" parent="." instance=ExtResource("1_0fcms")]
+script = ExtResource("2_4aban")
+
+[node name="ConveyorBuilder" parent="." node_paths=PackedStringArray("box_manager") instance=ExtResource("5_0lc3u")]
+box_manager = NodePath("../BoxManager")
+
+[node name="BoxRemover" parent="." node_paths=PackedStringArray("box_manager") instance=ExtResource("5_exqt6")]
+position = Vector2(672, 224)
+box_manager = NodePath("../BoxManager")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Label" type="Label" parent="CanvasLayer" node_paths=PackedStringArray("box_manager")]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 23.0
+grow_horizontal = 0
+script = SubResource("GDScript_0lc3u")
+box_manager = NodePath("../../BoxManager")
